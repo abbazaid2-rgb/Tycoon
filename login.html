@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Tycoon</title>
+  <link rel="stylesheet" href="HOMEPAGE-style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <div class="logo">T</div>
+        <div class="company-name">Tycoon</div>
+      </div>
+
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="HOMEPAGE.html" class="btn-text" id="nav-back">← Back</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="login-section">
+      <div class="login-container">
+        <div class="login-card">
+          <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to your Tycoon account</p>
+          </div>
+
+          <form class="login-form" id="login-form">
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input 
+                type="email" 
+                id="login-email" 
+                name="email" 
+                placeholder="Enter your email" 
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input 
+                type="password" 
+                id="login-password" 
+                name="password" 
+                placeholder="Enter your password" 
+                required
+              />
+            </div>
+
+            <div class="form-remember">
+              <input type="checkbox" id="remember-me" name="remember" />
+              <label for="remember-me">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full">Sign In</button>
+          </form>
+
+          <div class="login-divider">
+            <span>or</span>
+          </div>
+
+          <div class="social-login">
+            <button class="btn-social google-btn" id="google-login">
+              <span class="social-icon">G</span>
+              <span>Sign in with Google</span>
+            </button>
+            <button class="btn-social facebook-btn" id="facebook-login">
+              <span class="social-icon">f</span>
+              <span>Sign in with Facebook</span>
+            </button>
+          </div>
+
+          <div class="login-footer">
+            <p>Don't have an account? <a href="register.html" class="link-primary">Create one now</a></p>
+            <p><a href="#" class="link-secondary">Forgot your password?</a></p>
+          </div>
+        </div>
+
+        <div class="login-sidebar">
+          <div class="sidebar-card">
+            <h3>New to Tycoon?</h3>
+            <p>Join our community of buyers and sellers. Create your account today and start exploring unlimited opportunities.</p>
+            <a href="register.html" class="btn-secondary btn-full">Create Account</a>
+          </div>
+
+          <div class="sidebar-card info-card">
+            <h4>Why join Tycoon?</h4>
+            <ul class="info-list">
+              <li>🛍️ Access thousands of products</li>
+              <li>💳 Secure payment methods</li>
+              <li>📦 Fast delivery tracking</li>
+              <li>⭐ Verified seller ratings</li>
+              <li>💬 24/7 customer support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-col about">
+        <div class="logo">T</div>
+        <p class="footer-desc">Tycoon is a community-driven marketplace where creators, sellers and buyers meet.</p>
+      </div>
+
+      <div class="footer-col links">
+        <h4>Quick links</h4>
+        <ul class="footer-links">
+          <li><a href="HOMEPAGE.html">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col support">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="bottom-inner">
+          <small>© <span id="year"></span> Tycoon. All rights reserved.</small>
+          <nav class="bottom-links" aria-label="Footer">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="login-script.js"></script>
+</body>
+</html>
