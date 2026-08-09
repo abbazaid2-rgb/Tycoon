@@ -23,7 +23,13 @@ if (loginForm) {
       return;
     }
 
-    // Store login data (demo purposes)
+    // Password validation (minimum 6 characters)
+    if (password.length < 6) {
+      alert('Password must be at least 6 characters long');
+      return;
+    }
+
+    // Store login data
     const loginData = {
       email: email,
       password: password,
@@ -43,11 +49,13 @@ if (loginForm) {
 }
 
 // Social login handlers
-document.getElementById('google-login')?.addEventListener('click', () => {
+document.getElementById('google-login')?.addEventListener('click', (e) => {
+  e.preventDefault();
   alert('Google login integration coming soon!');
 });
 
-document.getElementById('facebook-login')?.addEventListener('click', () => {
+document.getElementById('facebook-login')?.addEventListener('click', (e) => {
+  e.preventDefault();
   alert('Facebook login integration coming soon!');
 });
 
