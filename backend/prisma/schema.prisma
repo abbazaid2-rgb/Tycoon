@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountType {
+  NORMAL
+  SELLER
+}
+
+enum SubscriptionTier {
+  FREE
+  PLUS
+}
+
+model User {
+  id            String           @id @default(cuid())
+  email         String           @unique
+  username      String           @unique
+  passwordHash  String
+  accountType   AccountType      @default(NORMAL)
+  tier          SubscriptionTier @default(FREE)
+  verified      Boolean          @default(false)
+  followerCount Int              @default(0)
+  followingCount Int             @default(0)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  posts         Post[]
+  following     Follow[]         @relation("following")
+  followers     Follow[]         @relation("followers")
+}
+
+model Follow {
+  followerId String
+  followeeId String
+  createdAt  DateTime @default(now())
+  follower   User     @relation("following", fields: [followerId], references: [id], onDelete: Cascade)
+  followee   User     @relation("followers", fields: [followeeId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followeeId])
+  @@index([followeeId, createdAt])
+}
+
+model Post {
+  id                       String   @id @default(cuid())
+  authorId                 String
+  body                     String   @db.VarChar(5000)
+  exploreReachMultiplier   Int      @default(1)
+  createdAt                DateTime @default(now())
+  author                   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@index([authorId, createdAt])
+}
